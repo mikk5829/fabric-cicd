@@ -305,7 +305,7 @@ def handle_retry(
     if max_retries is None or attempt < max_retries:
         retry_after = float(response_retry_after)
         base_delay = float(base_delay)
-        delay = min(retry_after, base_delay * (2**attempt))
+    delay = max(retry_after, base_delay * (2**attempt))
 
         # modify output for proper plurality and formatting
         delay_str = f"{delay:.0f}" if delay.is_integer() else f"{delay:.2f}"
